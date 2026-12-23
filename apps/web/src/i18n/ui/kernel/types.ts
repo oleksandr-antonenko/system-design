@@ -36,7 +36,7 @@ export type KernelStrings = Readonly<{
   copied: string
   pasteOutput: string
   pasteStaysHere: string
-  checkOutput: string
+  verifyOutput: string
 
   // MESSAGES
   blockUnknown: (name: string) => string

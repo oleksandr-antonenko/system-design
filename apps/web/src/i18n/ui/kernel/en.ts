@@ -38,7 +38,7 @@ export const kernelEn: KernelStrings = {
   copied: 'Copied',
   pasteOutput: 'Paste the output here',
   pasteStaysHere: 'The page checks the text itself, nothing is sent anywhere.',
-  checkOutput: 'Check the output',
+  verifyOutput: 'Check the output',
 
   blockUnknown: name => `There is no “${name}” block on the map.`,
   noPractice: 'This step has no such action.',

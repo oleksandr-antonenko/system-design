@@ -207,7 +207,7 @@ const answerView = <ParentMessage>(
           ? [h.OnClick(send(Message.ClickedCheck()))]
           : [h.Disabled(true)]),
       ],
-      [ui.kernel.checkOutput],
+      [ui.kernel.verifyOutput],
     ),
     ...Option.match(
       Option.flatMap(seenOutcome(lab), ({ id }) => context.label(`run:${id}`)),

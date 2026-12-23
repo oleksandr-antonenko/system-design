@@ -38,7 +38,7 @@ export const kernelUk: KernelStrings = {
   copied: 'Скопійовано',
   pasteOutput: 'Вставте сюди вивід',
   pasteStaysHere: 'Текст перевіряє сама сторінка, він нікуди не надсилається.',
-  checkOutput: 'Перевірити вивід',
+  verifyOutput: 'Перевірити вивід',
 
   blockUnknown: name => `Блока «${name}» немає на карті.`,
   noPractice: 'У цьому кроці такої дії немає.',

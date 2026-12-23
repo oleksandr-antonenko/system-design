@@ -38,7 +38,7 @@ export const kernelRu: KernelStrings = {
   copied: 'Скопировано',
   pasteOutput: 'Вставьте сюда вывод',
   pasteStaysHere: 'Текст проверяет сама страница, он никуда не отправляется.',
-  checkOutput: 'Проверить вывод',
+  verifyOutput: 'Проверить вывод',
 
   blockUnknown: name => `Блока «${name}» нет на карте.`,
   noPractice: 'В этом шаге такого действия нет.',

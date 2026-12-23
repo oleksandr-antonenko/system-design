@@ -38,7 +38,7 @@ export const kernelLt: KernelStrings = {
   copied: 'Nukopijuota',
   pasteOutput: 'Įklijuokite išvestį čia',
   pasteStaysHere: 'Tekstą tikrina pats puslapis, jis niekur nesiunčiamas.',
-  checkOutput: 'Tikrinti išvestį',
+  verifyOutput: 'Tikrinti išvestį',
 
   blockUnknown: name => `Bloko „${name}“ žemėlapyje nėra.`,
   noPractice: 'Šiame žingsnyje tokio veiksmo nėra.',
