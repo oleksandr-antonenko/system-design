@@ -8,6 +8,14 @@ import type { NetMessage } from '../net/message'
 import type { DeviceKind } from '../net/model'
 import type * as FlowBoard from './flow/board'
 import type { FlowStage, StepContext } from './flow/dsl'
+import type * as KernelBoard from './kernel/board'
+import type {
+  KernelDoc,
+  KernelGoal,
+  KernelMessage,
+  KernelOp,
+} from './kernel/doc'
+import type { KernelStage, KernelSurface } from './kernel/dsl'
 import type * as PacketBoard from './packet/board'
 import type {
   PacketContext,
@@ -76,9 +84,27 @@ export type ScenarioTypes = Readonly<{
   BoardMessage: ScenarioBoard.Message
 }>
 
+/** Типы вида «ядро» (курс Linux fundamentals): карта, код, bisect. */
+export type KernelTypes = Readonly<{
+  Id: 'kernel'
+  Doc: KernelDoc
+  Op: KernelOp
+  Goal: KernelGoal
+  Run: KernelDoc
+  Stage: KernelStage
+  Palette: never
+  Message: KernelMessage
+  Prose: KernelDoc
+  Annotation: KernelDoc
+  Surface: KernelSurface
+  BoardModel: KernelBoard.Model
+  BoardMessage: KernelBoard.Message
+}>
+
 /** Виды доски по id из `defineCourse({ board })`. Новый вид — новая строка. */
 export type KindTypesById = Readonly<{
   flow: FlowTypes
   packet: PacketTypes
   scenario: ScenarioTypes
+  kernel: KernelTypes
 }>

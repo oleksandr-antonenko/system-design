@@ -6,6 +6,11 @@ import { DomainMessage } from '../i18n/domainMessage'
 import { NetOp } from '../net/doc'
 import { NetMessage } from '../net/message'
 import * as FlowBoard from './flow/board'
+import * as KernelBoard from './kernel/board'
+import { KernelMessage, KernelOp } from './kernel/doc'
+import * as BenchSurface from './kernel/surfaces/bench'
+import * as BisectSurface from './kernel/surfaces/bisect'
+import * as LabSurface from './kernel/surfaces/lab'
 import * as PacketBoard from './packet/board'
 import * as PanelSurface from './packet/surfaces/panel/panel'
 import * as ReportMessage from './packet/surfaces/report/message'
@@ -35,6 +40,7 @@ export const KindOp = defineTaggedUnion({
   FlowOp: { op: BoardOp },
   PacketOp: { op: NetOp },
   ScenarioOp: { op: ScenarioOp },
+  KernelOp: { op: KernelOp },
 })
 export type KindOp = typeof KindOp.Type
 
@@ -43,6 +49,7 @@ export const KindMessage = defineTaggedUnion({
   FlowMessage: { message: DomainMessage },
   PacketMessage: { message: NetMessage },
   ScenarioMessage: { message: ScenarioMessage },
+  KernelMessage: { message: KernelMessage },
 })
 export type KindMessage = typeof KindMessage.Type
 
@@ -51,6 +58,7 @@ export const BoardState = defineTaggedUnion({
   FlowBoard: { model: FlowBoard.Model },
   PacketBoard: { model: PacketBoard.Model },
   ScenarioBoard: { model: ScenarioBoard.Model },
+  KernelBoard: { model: KernelBoard.Model },
 })
 export type BoardState = typeof BoardState.Type
 
@@ -58,6 +66,7 @@ export const BoardMessage = defineMessageUnion({
   GotFlowBoardMessage: { message: FlowBoard.Message },
   GotPacketBoardMessage: { message: PacketBoard.Message },
   GotScenarioBoardMessage: { message: ScenarioBoard.Message },
+  GotKernelBoardMessage: { message: KernelBoard.Message },
 })
 export type BoardMessage = typeof BoardMessage.Type
 
@@ -76,6 +85,9 @@ export const SurfaceState = defineTaggedUnion({
   ScenarioCrmSurface: { model: CrmSurface.Model },
   ScenarioKeepassSurface: { model: KeepassSurface.Model },
   ScenarioTraySurface: { model: TraySurface.Model },
+  KernelBenchSurface: { model: BenchSurface.Model },
+  KernelBisectSurface: { model: BisectSurface.Model },
+  KernelLabSurface: { model: LabSurface.Model },
 })
 export type SurfaceState = typeof SurfaceState.Type
 
@@ -93,5 +105,8 @@ export const SurfaceMessage = defineMessageUnion({
   GotScenarioCrmMessage: { message: CrmSurface.Message },
   GotScenarioKeepassMessage: { message: KeepassSurface.Message },
   GotScenarioTrayMessage: { message: TraySurface.Message },
+  GotKernelBenchMessage: { message: BenchSurface.Message },
+  GotKernelBisectMessage: { message: BisectSurface.Message },
+  GotKernelLabMessage: { message: LabSurface.Message },
 })
 export type SurfaceMessage = typeof SurfaceMessage.Type

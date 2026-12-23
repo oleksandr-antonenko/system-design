@@ -4,6 +4,7 @@ import { type ComponentKind, componentName } from '../../domain/catalog'
 import { formatNumber } from '../format'
 import { plural } from '../plural'
 import { deviceRu } from './device/ru'
+import { kernelRu } from './kernel/ru'
 import { packetBoardRu } from './packetBoard/ru'
 import { panelRu } from './panel/ru'
 import { scenarioRu } from './scenario/ru'
@@ -246,6 +247,7 @@ export const ru = {
   panel: panelRu,
   packetBoard: packetBoardRu,
   scenario: scenarioRu,
+  kernel: kernelRu,
   notFound: {
     title: 'Страница не найдена',
     body: path => `По адресу «${path}» ничего нет.`,

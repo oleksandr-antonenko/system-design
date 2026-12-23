@@ -104,7 +104,9 @@ export const withLesson = <R>(lesson: AnyLesson, run: LessonRunner<R>): R =>
     ? run(lesson)
     : lesson.board === 'packet'
       ? run(lesson)
-      : run(lesson)
+      : lesson.board === 'scenario'
+        ? run(lesson)
+        : run(lesson)
 
 // TEXTS
 

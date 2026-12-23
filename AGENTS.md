@@ -15,7 +15,7 @@ Read before writing code:
 | `apps/web` | Foldkit SPA on Effect (Vite, Tailwind v4). Entry `src/entry.ts`, app `src/main.ts` + `src/view.ts`, routes `src/route.ts` |
 | `apps/web/src/i18n` | Locales, plural rules, number formatting, typed UI dictionaries, domain message texts |
 | `apps/web/src/courses` | One folder per course (`<course-id>/course.ts`, `course.<locale>.ts`, `lessons/NN-slug/`), auto-registered by `registry.ts` |
-| `apps/web/src/kinds` | Board kinds behind the `BoardKind` contract (`contract.ts`): `flow` (System Design) and `packet` (networks); `state.ts` holds the Schema unions the player stores |
+| `apps/web/src/kinds` | Board kinds behind the `BoardKind` contract (`contract.ts`): `flow` (System Design), `packet` (networks), `scenario` (security) and `kernel` (Linux); `state.ts` holds the Schema unions the player stores |
 | `patches/` | pnpm patches for dependencies (see below) |
 | `docs/` | Plans, roadmap, the lesson mockup |
 
