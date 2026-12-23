@@ -4,6 +4,7 @@ import { type ComponentKind, componentName } from '../../domain/catalog'
 import { formatNumber } from '../format'
 import { plural } from '../plural'
 import { deviceEn } from './device/en'
+import { kernelEn } from './kernel/en'
 import { packetBoardEn } from './packetBoard/en'
 import { panelEn } from './panel/en'
 import { scenarioEn } from './scenario/en'
@@ -247,6 +248,7 @@ export const en = {
   panel: panelEn,
   packetBoard: packetBoardEn,
   scenario: scenarioEn,
+  kernel: kernelEn,
   notFound: {
     title: 'Page not found',
     body: path => `There is nothing at “${path}”.`,

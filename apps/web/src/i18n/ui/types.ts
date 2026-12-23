@@ -4,6 +4,7 @@ import type { TrafficKnob } from '../../domain/traffic'
 import type { DomainMessageTexts } from '../domainMessage'
 import type { Locale } from '../locale'
 import type { DeviceStrings } from './device/types'
+import type { KernelStrings } from './kernel/types'
 import type { PacketBoardStrings } from './packetBoard/types'
 import type { PanelStrings } from './panel/types'
 import type { ScenarioStrings } from './scenario/types'
@@ -190,6 +191,8 @@ export type UiStrings = Readonly<{
   packetBoard: PacketBoardStrings
   /** Кадры и экраны курса безопасности (вид доски `scenario`). */
   scenario: ScenarioStrings
+  /** Карта и практика курса Linux fundamentals (вид доски `kernel`). */
+  kernel: KernelStrings
   notFound: Readonly<{
     title: string
     body: (path: string) => string

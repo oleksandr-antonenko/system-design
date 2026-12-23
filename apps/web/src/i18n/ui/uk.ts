@@ -4,6 +4,7 @@ import { type ComponentKind, componentName } from '../../domain/catalog'
 import { formatNumber } from '../format'
 import { plural } from '../plural'
 import { deviceUk } from './device/uk'
+import { kernelUk } from './kernel/uk'
 import { packetBoardUk } from './packetBoard/uk'
 import { panelUk } from './panel/uk'
 import { scenarioUk } from './scenario/uk'
@@ -247,6 +248,7 @@ export const uk = {
   panel: panelUk,
   packetBoard: packetBoardUk,
   scenario: scenarioUk,
+  kernel: kernelUk,
   notFound: {
     title: 'Сторінку не знайдено',
     body: path => `За адресою «${path}» нічого немає.`,

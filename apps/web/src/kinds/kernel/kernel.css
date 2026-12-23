@@ -1,0 +1,459 @@
+/* Вид доски «ядро» (курс Linux fundamentals): карта слоёв, стенд с кодом и
+   журналом ядра, лента git bisect. */
+
+.kernel-board {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--board);
+  padding: 14px 16px;
+}
+.kernel-map {
+  position: relative;
+  height: 100%;
+  min-height: calc(var(--kernel-rows, 3) * 104px);
+}
+.kernel-band {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px dashed var(--line);
+  border-radius: 10px;
+}
+.kernel-band.layer-user {
+  background: var(--tint-1);
+}
+.kernel-band.layer-boot {
+  background: var(--tint-3);
+}
+.kernel-band.layer-kernel {
+  background: var(--tint-5);
+}
+.kernel-band.layer-driver {
+  background: var(--tint-2);
+}
+.kernel-band.layer-hw {
+  background: var(--tint-4);
+}
+.kernel-band-name {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.kernel-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kernel-link {
+  stroke: var(--node-line);
+  stroke-width: 1.5;
+}
+.kernel-link.travelled {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.kernel-block {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--node-line);
+  border-radius: 10px;
+  background: var(--node);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.kernel-block strong {
+  font-weight: 650;
+}
+.kernel-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+.kernel-block.clickable {
+  cursor: pointer;
+}
+.kernel-block.clickable:hover,
+.kernel-block.hovered {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.kernel-block.on-path {
+  border-color: var(--accent);
+}
+.kernel-block.tone-info {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.kernel-block.tone-ok,
+.kernel-block.pick-right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.kernel-block.tone-bad,
+.kernel-block.pick-wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+.kernel-block.tone-warn {
+  border-color: var(--warn);
+}
+.kernel-block.pick-pickable {
+  border-style: dashed;
+  border-color: var(--accent);
+}
+.kernel-block.ghost,
+.kernel-fragment.ghost,
+.kernel-side .btn.ghost {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+}
+.kernel-order {
+  position: absolute;
+  top: -11px;
+  right: -7px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 650;
+}
+.kernel-annotation,
+.kernel-tag {
+  font-size: 11px;
+  color: var(--accent);
+}
+.kernel-annotation.tone-ok {
+  color: var(--ok);
+}
+.kernel-annotation.tone-bad {
+  color: var(--bad);
+}
+.kernel-annotation.tone-warn {
+  color: var(--warn);
+}
+.kernel-annotation.tone-ink {
+  color: var(--ink);
+}
+.kernel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kernel-block.on-path {
+    animation: kernel-ping 0.5s ease both;
+  }
+  .kernel-log-line {
+    animation: kernel-type 0.2s ease both;
+  }
+}
+@keyframes kernel-ping {
+  0% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 0 10px var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes kernel-type {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- практика ---------- */
+.kernel-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.kernel-files,
+.kernel-side {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.kernel-file {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--node);
+  overflow: hidden;
+}
+.kernel-file-name {
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.kernel-code,
+.kernel-log {
+  /* «->» и «--» должны выглядеть так, как их печатают. */
+  font-variant-ligatures: none;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.kernel-line {
+  white-space: pre;
+}
+.code-comment {
+  color: var(--muted);
+}
+.code-string {
+  color: var(--ok);
+}
+.code-keyword {
+  color: var(--accent);
+}
+.kernel-hole {
+  font: inherit;
+  line-height: 1.3;
+  padding: 1px 7px;
+  border: 1.5px dashed var(--warn);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.kernel-hole.filled {
+  border-style: solid;
+  border-color: var(--node-line);
+}
+.kernel-hole.open {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.kernel-hole:disabled {
+  cursor: default;
+}
+.kernel-chooser-title {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.kernel-chooser-title > span {
+  color: var(--muted);
+}
+.kernel-fragments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kernel-fragment {
+  font-variant-ligatures: none;
+  font: inherit;
+  font-size: 12.5px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--node-line);
+  border-radius: 8px;
+  background: var(--node);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.kernel-fragment:hover,
+.kernel-fragment.chosen {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.kernel-run {
+  justify-self: start;
+}
+.kernel-output {
+  display: grid;
+  gap: 8px;
+}
+.kernel-log {
+  border-radius: 10px;
+  background: #10161c;
+  color: #d5dde5;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.kernel-log-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kernel-log-line.command {
+  color: #93a0ad;
+}
+.kernel-log-line.bad {
+  color: #ff8a80;
+}
+.kernel-log-line.ok {
+  color: #6fdca9;
+}
+.kernel-verdict,
+.kernel-boot-result {
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.kernel-boot-result.ok {
+  color: var(--ok);
+}
+.kernel-boot-result.bad {
+  color: var(--bad);
+}
+.kernel-commits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.kernel-commit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+.kernel-commit.good {
+  background: var(--ok-soft);
+}
+.kernel-commit.bad {
+  background: var(--bad-soft);
+}
+.kernel-commit.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.kernel-commit-state {
+  font-weight: 650;
+}
+
+/* В задаче с кодом главное — код: карта отдаёт ему большую часть высоты. */
+/* На стенде и в bisect ученик работает только с кодом: карта прячется, чтобы
+   не делить внимание и место. Кнопки отмены остаются. */
+.board-side:has(> .surface-host) > .kernel-board {
+  display: none;
+}
+.board-side:has(> .kernel-board) > .surface-host {
+  flex: 1 1 auto;
+  max-height: none;
+}
+@media (max-width: 1180px) {
+  .kernel-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 880px) {
+  .kernel-board {
+    padding: 10px;
+  }
+  .kernel-map {
+    min-height: calc(var(--kernel-rows, 3) * 124px);
+  }
+  .kernel-block {
+    padding: 8px;
+    font-size: 11.5px;
+  }
+  .kernel-note {
+    display: none;
+  }
+  .kernel-fragment {
+    min-height: 44px;
+  }
+}
+
+/* ---------- свой терминал ---------- */
+.kernel-lab-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.kernel-lab-step.vm {
+  border-color: var(--accent);
+}
+.kernel-lab-step .kernel-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kernel-lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kernel-lab-why {
+  margin: 0;
+  padding: 10px 12px 0;
+  font-family: var(--font-prose);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.kernel-copy {
+  font: inherit;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--node-line);
+  border-radius: 7px;
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+}
+.kernel-copy:hover {
+  border-color: var(--accent);
+}
+.kernel-lab-output {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--node-line);
+  border-radius: 10px;
+  background: var(--node);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.kernel-lab-output.ghost {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+}
+.kernel-lab-private {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+@media (max-width: 880px) {
+  .kernel-copy {
+    min-height: 44px;
+  }
+}

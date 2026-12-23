@@ -4,6 +4,7 @@ import { type ComponentKind, componentName } from '../../domain/catalog'
 import { formatNumber } from '../format'
 import { plural } from '../plural'
 import { deviceLt } from './device/lt'
+import { kernelLt } from './kernel/lt'
 import { packetBoardLt } from './packetBoard/lt'
 import { panelLt } from './panel/lt'
 import { scenarioLt } from './scenario/lt'
@@ -249,6 +250,7 @@ export const lt = {
   panel: panelLt,
   packetBoard: packetBoardLt,
   scenario: scenarioLt,
+  kernel: kernelLt,
   notFound: {
     title: 'Puslapis nerastas',
     body: path => `Adresu „${path}“ nieko nėra.`,

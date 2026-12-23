@@ -39,11 +39,12 @@ describe('course registry', () => {
     expect(catalog.problems).toEqual([])
   })
 
-  test('the catalogue lists System Design, Networking, then Security', () => {
+  test('the catalogue lists System Design, Networking, Security, then Linux', () => {
     expect(courses.map(course => course.definition.id)).toEqual([
       'system-design',
       'networks',
       'security',
+      'linux',
     ])
   })
 

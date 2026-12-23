@@ -6,6 +6,7 @@
 @import './kinds/packet/board.css';
 @import './kinds/packet/surfaces/panel/panel.css';
 @import './kinds/scenario/scenario.css';
+@import './kinds/kernel/kernel.css';
 
 /* Палитра и шрифты из макета docs/mockups/lesson-load-balancer.html.
    Светлые значения по умолчанию, тёмные — по системной настройке. */
